@@ -1,5 +1,5 @@
 // Service worker: powłoka aplikacji w pamięci podręcznej, ilustracje i czcionki zapamiętywane przy pierwszym użyciu.
-const V = 'opus-73fa0e9177';
+const V = 'opus-e6f0e50676';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

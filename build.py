@@ -44,7 +44,9 @@ manifest = {
 }
 mtxt = json.dumps(manifest, ensure_ascii=False, indent=1)
 open(os.path.join(docs, 'manifest.webmanifest'), 'w', encoding='utf-8').write(mtxt)
-ver = hashlib.sha1((html + mtxt).encode('utf-8')).hexdigest()[:10]
+# wersja zależy też od ikon – zmiana ikony odświeża pamięć podręczną zainstalowanej aplikacji
+ikony = b''.join(open(os.path.join(S, 'icons', f), 'rb').read() for f in sorted(os.listdir(os.path.join(S, 'icons'))))
+ver = hashlib.sha1((html + mtxt).encode('utf-8') + ikony).hexdigest()[:10]
 open(os.path.join(docs, 'sw.js'), 'w', encoding='utf-8').write(r('sw.js').replace('__VERSION__', ver))
 open(os.path.join(docs, '.nojekyll'), 'w').write('')
 for f in ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png']:
