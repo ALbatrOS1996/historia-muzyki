@@ -35,7 +35,7 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.15; margin: 0; font-weight
 /* nawigacja dolna */
 #nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 40; display: flex; gap: 2px; padding: 6px; border-radius: 22px;
   background: rgba(36, 29, 23, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 12px 30px rgba(0, 0, 0, .25); max-width: calc(100vw - 24px); }
-#nav a { display: flex; flex-direction: column; align-items: center; gap: 1px; color: #d9cfc3; font-size: 11.5px; font-weight: 700; padding: 7px 12px 5px; border-radius: 16px; min-width: 62px; }
+#nav a { display: flex; flex-direction: column; align-items: center; gap: 1px; color: #d9cfc3; font-size: 11.5px; font-weight: 700; padding: 7px 8px 5px; border-radius: 16px; min-width: 54px; }
 #nav a .ic { width: 23px; height: 23px; }
 #nav a.on { background: var(--accent); color: #fff; }
 @media (min-width: 700px) { #nav a { font-size: 12.5px; min-width: 78px; } }
@@ -260,3 +260,21 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.15; margin: 0; font-weight
 .ord.badd { border-color: var(--bad); background: var(--bad-soft); }
 .reveal .more { align-items: center; }
 .hero > img { object-position: 50% 25%; }
+
+/* Top 500 */
+.rsbar { display: flex; align-items: center; gap: 8px; margin: -4px 0 10px; }
+.rsbar .count { margin: 0; }
+.pill small { opacity: .6; font-weight: 600; }
+.rslist { display: grid; gap: 6px; }
+.rs { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+.rs.heard { box-shadow: inset 4px 0 0 var(--good), var(--shadow); }
+.rsh { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 9px 12px; }
+.rk { width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-d); display: grid; place-items: center; font-weight: 900; font-size: 15px; flex: none; }
+.rt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.rt small { color: var(--muted); font-size: 13.5px; }
+.rg { font-size: 12.5px; color: var(--teal); font-weight: 700; text-align: right; max-width: 34%; line-height: 1.25; }
+@media (max-width: 520px) { .rg { display: none; } }
+.rsd { padding: 0 14px 14px 66px; }
+.rsd p { margin: 0 0 8px; }
+.btn.small { height: 40px; padding: 0 14px; font-size: 14.5px; border-radius: 12px; }
+.btn.small .ic { width: 17px; height: 17px; }

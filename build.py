@@ -7,7 +7,7 @@ D = os.path.dirname(os.path.abspath(__file__))
 S = os.path.join(D, 'src')
 r = lambda f: open(os.path.join(S, f), encoding='utf-8').read()
 
-JS = ['data/licencje.js', 'data/nagrania.js', 'data/epoki.js', 'data/osoby.js', 'data/utwory.js', 'data/pytania.js', 'icons.js', 'core.js', 'quiz.js', 'views.js', 'app.js']
+JS = ['data/licencje.js', 'data/nagrania.js', 'data/epoki.js', 'data/osoby.js', 'data/utwory.js', 'data/pytania.js', 'data/rs500.js', 'icons.js', 'core.js', 'quiz.js', 'views.js', 'top500.js', 'app.js']
 
 def bundle(pwa):
     html = r('index.html')

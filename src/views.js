@@ -27,7 +27,7 @@ V.start = function () {
     '<div class="stat"><b>' + knownCount() + '/' + NAGRANE.length + '</b><span>rozpoznane utwory</span><div class="bar"><i style="width:' + Math.round(100 * knownCount() / NAGRANE.length) + '%"></i></div></div>' +
     '<div class="stat"><b>' + streak() + '</b><span>' + (streak() === 1 ? 'dzień' : 'dni') + ' z rzędu</span></div></div>' +
     '<div class="tiles">' + tile('#/epoki', 'timeline', 'Epoki i gatunki', 'Czytanie: tło, cechy brzmienia, pojęcia, twórcy i nagrania.') + tile('#/tworcy', 'user', 'Twórcy', OSOBY.length + ' kompozytorów i wykonawców, także polskich.') +
-    tile('#/sluchaj', 'headphones', 'Słuchaj i zgaduj', 'Fragment nagrania – odgadnij tytuł, autora lub epokę.') + tile('#/quizy', 'quiz', 'Quizy', QZ_TYPES.length + ' rodzajów pytań, w tym tylko o muzyce polskiej.') + '</div>' +
+    tile('#/sluchaj', 'headphones', 'Słuchaj i zgaduj', 'Fragment nagrania – odgadnij tytuł, autora lub epokę.') + tile('#/quizy', 'quiz', 'Quizy', QZ_TYPES.length + ' rodzajów pytań, w tym tylko o muzyce polskiej.') + tile('#/top500', 'star', 'Top 500 Rolling Stone', 'Najlepsze utwory wszech czasów według magazynu – w podziale na dekady.') + '</div>' +
     '<div class="fact">' + ic('note') + '<div><b>Utwór na dziś:</b> ' + esc(u.t) + ' – ' + esc(u.autor) + '<div class="muted" style="font-size:15px;margin:4px 0 8px">' + esc(u.c) + '</div>' + playBtn(u, 'Posłuchaj') + '</div></div>' +
     '<div class="sec-h"><h2>Epoki</h2><a href="#/epoki">Wszystkie →</a></div><div class="grid">' + ERAS.slice(0, 4).map(eraCard).join('') + '</div>' +
     '<p class="foot">Źródła: podręcznik „Understanding Music: Past and Present” (N.A. Clark i in., University of North Georgia Press, CC BY-SA 4.0) i polska Wikipedia. Nagrania i ilustracje: Wikimedia Commons – autorzy i licencje przy każdym pliku.</p>';
@@ -37,7 +37,7 @@ V.start = function () {
 V.epoki = function () {
   var parts = [['dawna', 'Muzyka dawna'], ['klasyczna', 'Od baroku do romantyzmu'], ['xx', 'XX i XXI wiek'], ['popularna', 'Muzyka popularna'], ['polska', 'Polska tradycja']];
   return topbar('Epoki i gatunki') + '<p class="lead">Wybierz epokę lub gatunek: przeczytasz o nim, posłuchasz nagrań i sprawdzisz się w quizie.</p>' +
-    '<a class="acard wide" href="#/epoka/podstawy"><div class="tx"><h3>' + ic('book') + ' ' + esc(PODSTAWY.n) + '</h3><p>' + esc(PODSTAWY.lead) + '</p></div></a>' +
+    '<a class="acard wide" href="#/top500"><div class="tx"><h3>' + ic('star') + ' 500 najlepszych utworów według „Rolling Stone”</h3><p>Ranking z 2021 roku w podziale na dekady – od bluesa Roberta Johnsona po k-pop.</p></div></a>' + '<a class="acard wide" href="#/epoka/podstawy"><div class="tx"><h3>' + ic('book') + ' ' + esc(PODSTAWY.n) + '</h3><p>' + esc(PODSTAWY.lead) + '</p></div></a>' +
     parts.map(function (p) { var l = ERAS.filter(function (e) { return e.g === p[0]; }); return l.length ? '<div class="sec-h"><h2>' + p[1] + '</h2></div><div class="grid">' + l.map(eraCard).join('') + '</div>' : ''; }).join('');
 };
 V.epoka = function (id) {
